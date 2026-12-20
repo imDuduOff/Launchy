@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Launchy
+Comment=Launchy game launcher
+Exec=launchy
+Icon=launchy
+Terminal=false
+Categories=Game;Utility;

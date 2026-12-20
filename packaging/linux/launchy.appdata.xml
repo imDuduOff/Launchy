@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>fr.launchy.app</id>
+  <name>Launchy</name>
+  <summary>Lanceur de jeux avec GameCheck</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description><p>Launchy organise tes jeux et suit leurs sessions avec GameCheck.</p></description>
+  <launchable type="desktop-id">launchy.desktop</launchable>
+</component>

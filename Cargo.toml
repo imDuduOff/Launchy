@@ -1,0 +1,15 @@
+[package]
+name = "launchy"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Launchy game launcher with GameCheck monitoring"
+license = "MIT"
+
+[dependencies]
+iced = { version = "0.12.1", default-features = false, features = ["wgpu", "image", "svg", "smol"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
