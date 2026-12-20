@@ -2,8 +2,8 @@ use iced::widget::{column, container, row, text, Svg};
 use iced::{Alignment, Element, Length, Theme};
 
 use crate::config::LaunchySettings;
-use crate::ui::components::common::{action, field, ButtonKind};
-use crate::ui::messages::Message;
+use crate::ui::components::common::{action, field, path_field, ButtonKind};
+use crate::ui::messages::{Message, PickTarget};
 use crate::ui::theme::palette;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -42,28 +42,28 @@ pub fn view(state: &OnboardingState) -> Element<'_, Message, Theme> {
             text("Personnalise ton espace de jeu.")
                 .size(24)
                 .style(palette::text()),
-            field(
+            path_field(
                 "Dossier de la bibliothèque",
                 &state.library_dir,
-                "/chemin/vers/jeux",
-                Message::OnboardingLibraryChanged
+                "Choisis un dossier",
+                || Message::PickPath(PickTarget::Library)
             ),
-            field(
+            path_field(
                 "Dossier des téléchargements",
                 &state.downloads_dir,
-                "/chemin/vers/downloads",
-                Message::OnboardingDownloadsChanged
+                "Choisis un dossier",
+                || Message::PickPath(PickTarget::Downloads)
             ),
-            field(
+            path_field(
                 "Wallpaper personnalisé",
                 &state.wallpaper_path,
-                "/chemin/vers/image.png",
-                Message::OnboardingWallpaperChanged
+                "Choisis une image PNG ou JPEG",
+                || Message::PickPath(PickTarget::Wallpaper)
             ),
             field(
                 "Wallpaper intégré",
                 &state.builtin_wallpaper,
-                "aurora ou grid",
+                "pastel, aurora ou grid",
                 Message::OnboardingBuiltinWallpaperChanged
             ),
             action("Commencer", Message::OnboardingSubmit, ButtonKind::Primary)

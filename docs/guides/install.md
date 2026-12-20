@@ -17,6 +17,16 @@ Installe Rust avec rustup et la cible `x86_64-pc-windows-msvc`, puis exécute `s
 
 Installe Rust avec rustup sur macOS. La cible est choisie automatiquement selon l’architecture de la machine.
 
+## Sélecteurs de fichiers
+
+Sous Linux, installe `zenity` ou `kdialog` :
+
+```bash
+sudo pacman -S zenity
+```
+
+Sous macOS, `osascript` est fourni par le système. Sous Windows, PowerShell est requis.
+
 ## Téléchargements
 
 Installe `curl`. Sur Arch Linux :

@@ -5,7 +5,8 @@ Launchy est un lanceur de jeux écrit en Rust avec une interface moderne réalis
 ## Fonctionnalités
 
 - Bibliothèque de jeux avec recherche, détails et états.
-- Onboarding avec dossiers personnalisés et wallpaper PNG, JPEG ou SVG intégré.
+- Onboarding avec sélecteurs natifs de dossiers et wallpaper PNG, JPEG ou SVG intégré.
+- Interface pastel glassmorphism avec sidebar, artwork et panneau Release Notes.
 - Téléchargements HTTPS asynchrones via `curl`, sans crate HTTP.
 - GameCheck™ qui capture la sortie du jeu, classe les erreurs et arrête le processus selon leur gravité.
 - Persistance JSON locale avec écritures atomiques.
@@ -13,7 +14,7 @@ Launchy est un lanceur de jeux écrit en Rust avec une interface moderne réalis
 
 ## Dépendances
 
-La seule crate Rust directe est `iced 0.12.1`. Aucune police ou icône externe n’est requise : l’interface utilise la police système `SansSerif` et les SVG du dépôt. `curl` est nécessaire uniquement pour les téléchargements.
+La seule crate Rust directe est `iced 0.12.1`. Aucune police ou icône externe n’est requise : l’interface utilise la police système `SansSerif` et les SVG du dépôt. `curl` est nécessaire pour les téléchargements et un dialogue natif (`zenity` ou `kdialog` sous Linux, `osascript` sous macOS, PowerShell sous Windows) pour les sélecteurs de fichiers.
 
 ## Installation sur Arch Linux
 

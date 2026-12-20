@@ -21,7 +21,7 @@ impl Default for LaunchySettings {
             library_dir: paths.library_dir.to_string_lossy().to_string(),
             downloads_dir: paths.downloads_dir.to_string_lossy().to_string(),
             wallpaper_path: None,
-            builtin_wallpaper: "aurora".to_string(),
+            builtin_wallpaper: "pastel".to_string(),
             gamecheck_enabled: true,
             window_width: 1180,
             window_height: 740,

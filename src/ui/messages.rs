@@ -4,9 +4,18 @@ use crate::download::DownloadedFile;
 pub enum Page {
     Onboarding,
     Library,
+    AddGame,
     Downloads,
     Details(String),
     Settings,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PickTarget {
+    Executable,
+    Library,
+    Downloads,
+    Wallpaper,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -37,14 +46,12 @@ pub enum Message {
     Navigate(Page),
     Poll,
     DismissStatus,
-    OnboardingLibraryChanged(String),
-    OnboardingDownloadsChanged(String),
-    OnboardingWallpaperChanged(String),
+    PickPath(PickTarget),
+    PickerFinished(PickTarget, Result<Option<String>, String>),
     OnboardingBuiltinWallpaperChanged(String),
     OnboardingSubmit,
     GameQueryChanged(String),
     GameTitleChanged(String),
-    GameExecutableChanged(String),
     AddGame,
     SelectGame(String),
     LaunchGame(String),
@@ -55,9 +62,6 @@ pub enum Message {
     DownloadUrlChanged(String),
     DownloadSubmit,
     DownloadFinished(Result<DownloadedFile, String>),
-    SettingsLibraryChanged(String),
-    SettingsDownloadsChanged(String),
-    SettingsWallpaperChanged(String),
     SettingsBuiltinWallpaperChanged(String),
     SettingsGamecheckToggled(bool),
     SaveSettings,

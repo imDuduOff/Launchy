@@ -12,6 +12,10 @@ Launchy est organisé en modules métier, stockage, téléchargement, GameCheck,
 ├── .cargo/
 │   └── config.toml
 ├── assets/
+│   ├── artwork/
+│   │   ├── castle.svg
+│   │   ├── torii.svg
+│   │   └── vynora.svg
 │   ├── icons/
 │   │   ├── actions/
 │   │   │   ├── back.svg
@@ -35,6 +39,11 @@ Launchy est organisé en modules métier, stockage, téléchargement, GameCheck,
 │   │   │   ├── launch.svg
 │   │   │   ├── library.svg
 │   │   │   └── remove.svg
+│   │   ├── navigation/
+│   │   │   ├── games.svg
+│   │   │   ├── home.svg
+│   │   │   ├── profile.svg
+│   │   │   └── settings.svg
 │   │   └── status/
 │   │       ├── check.svg
 │   │       ├── error.svg
@@ -43,7 +52,8 @@ Launchy est organisé en modules métier, stockage, téléchargement, GameCheck,
 │   │       └── warning.svg
 │   └── wallpapers/
 │       ├── aurora.svg
-│       └── grid.svg
+│       ├── grid.svg
+│       └── pastel.svg
 ├── docs/
 │   ├── architecture/
 │   │   ├── gamecheck.md
@@ -124,6 +134,7 @@ Launchy est organisé en modules métier, stockage, téléchargement, GameCheck,
 │   │   ├── mod.rs
 │   │   ├── open.rs
 │   │   ├── paths.rs
+│   │   ├── picker.rs
 │   │   └── process.rs
 │   ├── storage/
 │   │   ├── games.rs
@@ -154,6 +165,7 @@ Launchy est organisé en modules métier, stockage, téléchargement, GameCheck,
 │   │   │       ├── game_form.rs
 │   │   │       └── mod.rs
 │   │   ├── pages/
+│   │   │   ├── add_game.rs
 │   │   │   ├── library.rs
 │   │   │   ├── mod.rs
 │   │   │   ├── onboarding.rs
@@ -187,4 +199,4 @@ Launchy est organisé en modules métier, stockage, téléchargement, GameCheck,
         └── policy.rs
 ```
 
-Les dossiers d’icônes sont séparés en `actions`, `application`, `genres`, `library` et `status`. Les wallpapers intégrés sont dans `assets/wallpapers`.
+Les dossiers d’icônes sont séparés en `actions`, `application`, `genres`, `library`, `navigation` et `status`. Les artworks sont dans `assets/artwork` et les wallpapers dans `assets/wallpapers`.

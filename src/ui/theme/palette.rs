@@ -3,59 +3,59 @@ use iced::{Color, Theme};
 
 pub fn launchy_theme() -> Theme {
     Theme::custom(
-        "Launchy".to_string(),
+        "Launchy Pastel".to_string(),
         Palette {
-            background: color(0.043, 0.051, 0.075),
-            text: color(0.93, 0.95, 1.0),
-            primary: color(0.45, 0.58, 1.0),
-            success: color(0.35, 0.82, 0.62),
-            danger: color(0.96, 0.38, 0.45),
+            background: color(0.965, 0.955, 1.0),
+            text: color(0.16, 0.15, 0.22),
+            primary: color(0.545, 0.36, 0.965),
+            success: color(0.06, 0.72, 0.50),
+            danger: color(0.95, 0.25, 0.37),
         },
     )
 }
 
 pub fn background() -> Color {
-    color(0.043, 0.051, 0.075)
+    color(0.965, 0.955, 1.0)
 }
 
 pub fn surface() -> Color {
-    color(0.075, 0.087, 0.125)
+    color(1.0, 1.0, 1.0)
 }
 
 pub fn surface_strong() -> Color {
-    color(0.105, 0.122, 0.175)
+    color(0.93, 0.91, 0.99)
 }
 
 pub fn text() -> Color {
-    color(0.93, 0.95, 1.0)
+    color(0.16, 0.15, 0.22)
 }
 
 pub fn text_muted() -> Color {
-    color(0.62, 0.68, 0.80)
+    color(0.44, 0.42, 0.52)
 }
 
 pub fn accent() -> Color {
-    color(0.45, 0.58, 1.0)
+    color(0.545, 0.36, 0.965)
 }
 
 pub fn accent_soft() -> Color {
-    color(0.30, 0.40, 0.78)
+    color(0.77, 0.71, 0.99)
 }
 
 pub fn success() -> Color {
-    color(0.35, 0.82, 0.62)
+    color(0.06, 0.72, 0.50)
 }
 
 pub fn warning() -> Color {
-    color(0.98, 0.72, 0.35)
+    color(0.96, 0.62, 0.04)
 }
 
 pub fn danger() -> Color {
-    color(0.96, 0.38, 0.45)
+    color(0.95, 0.25, 0.37)
 }
 
 pub fn info() -> Color {
-    color(0.40, 0.72, 0.98)
+    color(0.23, 0.51, 0.96)
 }
 
 fn color(red: f32, green: f32, blue: f32) -> Color {

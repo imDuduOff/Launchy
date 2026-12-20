@@ -1,3 +1,4 @@
+pub mod add_game;
 pub mod details;
 pub mod library;
 pub mod onboarding;

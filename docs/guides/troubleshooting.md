@@ -4,6 +4,10 @@
 
 Construis les deux binaires avec `cargo build --bins` et conserve `launchy` et `gamecheck` dans le même dossier.
 
+## Filepicker introuvable
+
+Sous Linux, installe `zenity` ou `kdialog`. Sous macOS et Windows, vérifie que `osascript` ou PowerShell est disponible.
+
 ## curl introuvable
 
 Installe curl ou définis `LAUNCHY_CURL` avec son chemin.

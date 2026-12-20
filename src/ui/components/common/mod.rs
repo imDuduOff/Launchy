@@ -5,4 +5,4 @@ pub mod icon;
 
 pub use button::{action, ButtonKind};
 pub use empty_state::empty_state;
-pub use field::field;
+pub use field::{field, path_field};

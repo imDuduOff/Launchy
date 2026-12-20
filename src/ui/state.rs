@@ -13,10 +13,10 @@ use crate::error::{LaunchyError, Result};
 use crate::gamecheck::session::{CheckSession, CheckStatus, SessionStore};
 use crate::library::{GameCollection, GameFilter, LibraryService};
 use crate::platform::paths::parent_dir;
-use crate::platform::{launch_direct, open_path, GameCheckHandle};
+use crate::platform::{launch_direct, open_path, pick_directory, pick_file, GameCheckHandle};
 use crate::storage::{GameRepository, SettingsRepository};
 use crate::ui::components::games::{DownloadFormState, GameFormState};
-use crate::ui::messages::{Message, Page, StatusKind, StatusMessage};
+use crate::ui::messages::{Message, Page, PickTarget, StatusKind, StatusMessage};
 use crate::ui::pages::OnboardingState;
 use crate::util::strings::is_blank;
 
@@ -86,16 +86,18 @@ impl AppState {
             Message::Navigate(page) => self.page = page,
             Message::Poll => self.refresh(),
             Message::DismissStatus => self.status = None,
-            Message::OnboardingLibraryChanged(value) => self.onboarding.library_dir = value,
-            Message::OnboardingDownloadsChanged(value) => self.onboarding.downloads_dir = value,
-            Message::OnboardingWallpaperChanged(value) => self.onboarding.wallpaper_path = value,
+            Message::PickPath(target) => {
+                return Command::perform(async move { pick(target).await }, move |result| {
+                    Message::PickerFinished(target, result)
+                })
+            }
+            Message::PickerFinished(target, result) => self.picker_finished(target, result),
             Message::OnboardingBuiltinWallpaperChanged(value) => {
                 self.onboarding.builtin_wallpaper = value
             }
             Message::OnboardingSubmit => self.complete_onboarding(),
             Message::GameQueryChanged(value) => self.filter.query = value,
             Message::GameTitleChanged(value) => self.game_form.title = value,
-            Message::GameExecutableChanged(value) => self.game_form.executable_path = value,
             Message::AddGame => self.add_game(),
             Message::SelectGame(id) => self.page = Page::Details(id),
             Message::LaunchGame(id) => self.launch_game(&id),
@@ -106,9 +108,6 @@ impl AppState {
             Message::DownloadUrlChanged(value) => self.download_form.url = value,
             Message::DownloadSubmit => return self.submit_download(),
             Message::DownloadFinished(result) => self.download_finished(result),
-            Message::SettingsLibraryChanged(value) => self.settings.library_dir = value,
-            Message::SettingsDownloadsChanged(value) => self.settings.downloads_dir = value,
-            Message::SettingsWallpaperChanged(value) => self.settings.wallpaper_path = Some(value),
             Message::SettingsBuiltinWallpaperChanged(value) => {
                 self.settings.builtin_wallpaper = value
             }
@@ -122,6 +121,53 @@ impl AppState {
             }
         }
         Command::none()
+    }
+
+    fn picker_finished(
+        &mut self,
+        target: PickTarget,
+        result: std::result::Result<Option<String>, String>,
+    ) {
+        let path = match result {
+            Ok(Some(path)) => path,
+            Ok(None) => return,
+            Err(error) => {
+                self.set_status(StatusKind::Error, error);
+                return;
+            }
+        };
+        match target {
+            PickTarget::Executable => {
+                if is_blank(&self.game_form.title) {
+                    self.game_form.title = Path::new(&path)
+                        .file_stem()
+                        .and_then(|name| name.to_str())
+                        .unwrap_or("Mon jeu")
+                        .to_string();
+                }
+                self.game_form.executable_path = path;
+            }
+            PickTarget::Library => {
+                self.onboarding.library_dir = path.clone();
+                self.settings.library_dir = path;
+            }
+            PickTarget::Downloads => {
+                self.onboarding.downloads_dir = path.clone();
+                self.settings.downloads_dir = path;
+            }
+            PickTarget::Wallpaper => {
+                self.onboarding.wallpaper_path = path.clone();
+                self.settings.wallpaper_path = Some(path.clone());
+                match read_wallpaper(&path) {
+                    Ok(wallpaper) => self.wallpaper = Some(wallpaper),
+                    Err(error) => {
+                        self.set_status(StatusKind::Warning, error.to_string());
+                        return;
+                    }
+                }
+            }
+        }
+        self.set_status(StatusKind::Success, "Chemin sélectionné".to_string());
     }
 
     fn complete_onboarding(&mut self) {
@@ -356,6 +402,16 @@ async fn download(request: DownloadRequest) -> std::result::Result<DownloadedFil
     DownloadManager::new()
         .download(&request)
         .map_err(|error| error.to_string())
+}
+
+async fn pick(target: PickTarget) -> std::result::Result<Option<String>, String> {
+    let result = match target {
+        PickTarget::Executable => pick_file("Choisir un exécutable"),
+        PickTarget::Library => pick_directory("Choisir la bibliothèque"),
+        PickTarget::Downloads => pick_directory("Choisir les téléchargements"),
+        PickTarget::Wallpaper => pick_file("Choisir un wallpaper"),
+    };
+    result.map_err(|error| error.to_string())
 }
 
 fn read_wallpaper(path: &str) -> Result<Wallpaper> {

@@ -1,56 +1,57 @@
-use iced::widget::{button, column, row, text};
+use iced::widget::{button, column, container};
 use iced::Element;
-use iced::{Alignment, Length, Theme};
+use iced::{Length, Theme};
 
 use crate::ui::components::common::icon;
-
 use crate::ui::messages::{Message, Page};
-use crate::ui::theme::palette;
 
 pub fn view<'a>(current: &'a Page) -> Element<'a, Message, Theme> {
     column![
-        row![
-            icon::library(),
-            text("Launchy").size(26).style(palette::accent())
-        ]
-        .spacing(8)
-        .align_items(Alignment::Center),
-        text("GameCheck™").size(12).style(palette::text_muted()),
+        container(icon::library())
+            .padding(10)
+            .style(iced::theme::Container::Box),
         navigation_button(
-            "Bibliothèque",
+            icon::home(),
             Page::Library,
-            matches!(current, Page::Library)
+            matches!(current, Page::Library | Page::AddGame | Page::Details(_))
         ),
         navigation_button(
-            "Téléchargements",
+            icon::games(),
             Page::Downloads,
             matches!(current, Page::Downloads)
         ),
         navigation_button(
-            "Réglages",
+            icon::settings(),
             Page::Settings,
             matches!(current, Page::Settings)
         ),
+        navigation_button(
+            icon::profile(),
+            Page::Onboarding,
+            matches!(current, Page::Onboarding)
+        )
     ]
-    .spacing(12)
-    .padding(20)
-    .width(Length::Fixed(220.0))
+    .spacing(18)
+    .padding(16)
+    .width(Length::Fixed(84.0))
+    .height(Length::Fill)
     .into()
 }
 
 fn navigation_button<'a>(
-    label: &'a str,
+    icon: Element<'a, Message, Theme>,
     page: Page,
     selected: bool,
 ) -> Element<'a, Message, Theme> {
-    let color = if selected {
-        palette::accent()
+    let style = if selected {
+        iced::theme::Button::Primary
     } else {
-        palette::text_muted()
+        iced::theme::Button::Text
     };
-    button(text(label).style(color))
+    button(icon)
         .on_press(Message::Navigate(page))
-        .width(Length::Fill)
-        .style(iced::theme::Button::Text)
+        .width(Length::Fixed(52.0))
+        .height(Length::Fixed(52.0))
+        .style(style)
         .into()
 }

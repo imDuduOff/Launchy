@@ -3,35 +3,35 @@ use iced::Element;
 use iced::Theme;
 
 use crate::config::LaunchySettings;
-use crate::ui::components::common::{action, field, ButtonKind};
-use crate::ui::messages::Message;
+use crate::ui::components::common::{action, field, path_field, ButtonKind};
+use crate::ui::messages::{Message, PickTarget};
 use crate::ui::theme::palette;
 
 pub fn view(settings: &LaunchySettings) -> Element<'_, Message, Theme> {
     column![
         text("Réglages").size(24).style(palette::text()),
-        field(
+        path_field(
             "Bibliothèque",
             &settings.library_dir,
-            "/chemin/vers/jeux",
-            Message::SettingsLibraryChanged
+            "Choisis un dossier",
+            || Message::PickPath(PickTarget::Library)
         ),
-        field(
+        path_field(
             "Téléchargements",
             &settings.downloads_dir,
-            "/chemin/vers/downloads",
-            Message::SettingsDownloadsChanged
+            "Choisis un dossier",
+            || Message::PickPath(PickTarget::Downloads)
         ),
-        field(
+        path_field(
             "Wallpaper personnalisé",
             settings.wallpaper_path.as_deref().unwrap_or_default(),
-            "/chemin/vers/image.png",
-            Message::SettingsWallpaperChanged
+            "Choisis une image PNG ou JPEG",
+            || Message::PickPath(PickTarget::Wallpaper)
         ),
         field(
             "Wallpaper intégré",
             &settings.builtin_wallpaper,
-            "aurora ou grid",
+            "pastel, aurora ou grid",
             Message::SettingsBuiltinWallpaperChanged
         ),
         checkbox("GameCheck™ actif", settings.gamecheck_enabled)
